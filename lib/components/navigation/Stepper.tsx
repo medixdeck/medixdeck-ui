@@ -18,6 +18,10 @@ export interface StepperProps extends BoxProps {
    * e.g. currentStep={2} means step 2 is active).
    */
   currentStep: number;
+  /** Highest selectable step. Defaults to the current step. */
+  maxSelectableStep?: number;
+  /** Called with the 1-indexed number of a selected step. */
+  onStepClick?: (stepNumber: number) => void;
   variant?: 'default' | 'compact';
   orientation?: 'horizontal' | 'vertical';
   /** Brand color used for active/completed states */
@@ -58,6 +62,8 @@ const CHECK_ICON = (
 export function Stepper({
   steps,
   currentStep,
+  maxSelectableStep = currentStep,
+  onStepClick,
   variant = 'default',
   orientation = 'horizontal',
   colorScheme = 'blue',
@@ -67,6 +73,25 @@ export function Stepper({
   const brandBg = colorScheme === 'blue' ? 'rgba(6,133,255,0.10)' : 'rgba(119,0,204,0.10)';
 
   const isVertical = orientation === 'vertical';
+
+  const getStepInteraction = (step: Step, stepNumber: number): BoxProps => {
+    if (!onStepClick || stepNumber > maxSelectableStep) return {};
+
+    return {
+      role: 'button',
+      tabIndex: 0,
+      'aria-label': step.title,
+      cursor: 'pointer',
+      _focusVisible: { outline: '2px solid', outlineColor: brandColor, outlineOffset: '2px' },
+      onClick: () => onStepClick(stepNumber),
+      onKeyDown: (event) => {
+        if (event.key === 'Enter' || event.key === ' ') {
+          event.preventDefault();
+          if (!event.repeat) onStepClick(stepNumber);
+        }
+      },
+    };
+  };
 
   // ── Vertical fallback (unchanged style) ───────────────────────────────────
   if (isVertical) {
@@ -80,7 +105,15 @@ export function Stepper({
             isCompleted || isCurrent ? brandColor : 'var(--chakra-colors-border, #E2E8F0)';
 
           return (
-            <Box key={step.id} display="flex" flexDirection="row" alignItems="flex-start" gap="3">
+            <Box
+              key={step.id}
+              display="flex"
+              flexDirection="row"
+              alignItems="flex-start"
+              gap="3"
+              aria-current={onStepClick && isCurrent ? 'step' : undefined}
+              {...getStepInteraction(step, idx + 1)}
+            >
               <Box display="flex" flexDirection="column" alignItems="center">
                 {/* Circle */}
                 <Box
@@ -205,6 +238,7 @@ export function Stepper({
                 bg={showPill ? brandBg : 'transparent'}
                 borderRadius="full"
                 transition="all 0.25s ease"
+                {...getStepInteraction(step, idx + 1)}
               >
                 {/* Circle */}
                 <Box
