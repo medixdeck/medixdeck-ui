@@ -473,6 +473,7 @@ export interface DashboardDropdownItem {
 export interface DashboardLayoutProps extends Omit<BoxProps, 'children'> {
   /** Page content rendered inside the main area. */
   children: React.ReactNode;
+  contentBanner?: React.ReactNode;
 
   /**
    * Logo shown at the top of the sidebar.
@@ -3274,6 +3275,7 @@ function DropdownItem({
  */
 export function DashboardLayout({
   children,
+  contentBanner,
   logo,
   navGroups,
   user,
@@ -3429,6 +3431,7 @@ export function DashboardLayout({
           // is never hidden behind the fixed bar (h=16 = 4rem, +1rem clearance)
           pb={hasMobileNav ? { base: '20', md: '6', lg: '8' } : { base: '4', md: '6', lg: '8' }}
         >
+          {contentBanner}
           {children}
         </Box>
       </Box>
