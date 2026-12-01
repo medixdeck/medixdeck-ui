@@ -62,7 +62,7 @@ export function BrowserNotificationBanner({
             {description}
           </Text>
           {error && (
-            <Text role="status" fontSize="sm" color="text.error" mt="1">
+            <Text role="status" fontSize="sm" color="status.error" mt="1">
               {error}
             </Text>
           )}
@@ -72,8 +72,8 @@ export function BrowserNotificationBanner({
           onClick={onAction}
           disabled={busy}
           aria-busy={busy}
-          bg="blue.solid"
-          color="blue.contrast"
+          bg="blue.subtle"
+          color="blue.solid"
           borderRadius="lg"
           px="4"
           py="3"
