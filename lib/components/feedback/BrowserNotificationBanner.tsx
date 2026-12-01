@@ -55,7 +55,9 @@ export function BrowserNotificationBanner({
         direction={{ base: 'column', md: 'row' }}
       >
         <Box flex="1">
-          <Text fontWeight="semibold" color="text.heading">{title}</Text>
+          <Text fontWeight="semibold" color="text.heading">
+            {title}
+          </Text>
           <Text fontSize="sm" color="text.body">
             {description}
           </Text>
