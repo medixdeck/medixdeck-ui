@@ -34,7 +34,6 @@ export function BrowserNotificationBanner({
       borderWidth="1px"
       borderColor="border"
       borderRadius="xl"
-      boxShadow="sm"
     >
       <Flex
         aria-hidden="true"
@@ -43,8 +42,8 @@ export function BrowserNotificationBanner({
         boxSize="11"
         flexShrink="0"
         borderRadius="lg"
-        bg="green.subtle"
-        color="green.fg"
+        bg="blue.subtle"
+        color="blue.fg"
       >
         <LuBellRing size={22} />
       </Flex>
@@ -56,12 +55,12 @@ export function BrowserNotificationBanner({
         direction={{ base: 'column', md: 'row' }}
       >
         <Box flex="1">
-          <Text fontWeight="semibold">{title}</Text>
-          <Text fontSize="sm" color="fg.muted">
+          <Text fontWeight="semibold" color="text.heading">{title}</Text>
+          <Text fontSize="sm" color="text.body">
             {description}
           </Text>
           {error && (
-            <Text role="status" fontSize="sm" color="red.fg" mt="1">
+            <Text role="status" fontSize="sm" color="text.error" mt="1">
               {error}
             </Text>
           )}
@@ -71,8 +70,8 @@ export function BrowserNotificationBanner({
           onClick={onAction}
           disabled={busy}
           aria-busy={busy}
-          bg="green.solid"
-          color="green.contrast"
+          bg="blue.solid"
+          color="blue.contrast"
           borderRadius="lg"
           px="4"
           py="3"
