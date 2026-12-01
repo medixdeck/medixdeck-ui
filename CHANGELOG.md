@@ -15,6 +15,8 @@ All notable changes to `@medixdeck/ui` are documented here.
 
 ### Added
 
+- Stepper supports optional `onStepClick` and `maxSelectableStep` props for selecting reached steps with a pointer or keyboard.
+
 - **DashboardLayout haptics**: added optional `haptic` and `disableHaptic` props to configure haptic feedback for dashboard sidebar and mobile menu interactions (defaults to global haptics behavior with `selection` intent).
 - **Toast haptics**: toast appearances now trigger haptic feedback mapped by status (`success`/`error`/`warning` → matching intents, `info`/default → `notification`), with optional per-toast `haptic` and `disableHaptic` overrides in `ToastOptions`.
 
@@ -684,3 +686,7 @@ Chakra UI v3's recipe engine leaked default blue (`#3B82F6`) in interactive stat
 ## Upcoming
 
 - **[1.0.0]** — Stable public release on npm
+
+## Unreleased browser notification UI
+
+- Add the controlled `BrowserNotificationBanner` and the optional `DashboardLayout.contentBanner` slot.

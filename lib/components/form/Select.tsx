@@ -43,6 +43,8 @@ interface SelectCommonProps {
 
 export interface SingleSelectProps extends SelectCommonProps {
   multiple?: false;
+  /** Filter and order options for a non-empty search query. */
+  searchOptions?: (options: readonly SelectOption[], query: string) => readonly SelectOption[];
   value?: string;
   defaultValue?: string | string[];
   onChange?: (value: string) => void;
@@ -78,6 +80,7 @@ function SingleSelect(props: SelectProps) {
     value,
     defaultValue,
     onChange,
+    searchOptions,
     disabled = false,
     haptic,
     disableHaptic = false,
@@ -96,6 +99,7 @@ function SingleSelect(props: SelectProps) {
   });
   const containerRef = React.useRef<HTMLDivElement>(null);
   const searchInputRef = React.useRef<HTMLInputElement>(null);
+  const resultsRef = React.useRef<HTMLDivElement>(null);
 
   const isControlled = value !== undefined;
   const selectedValue = isControlled
@@ -145,9 +149,14 @@ function SingleSelect(props: SelectProps) {
 
   const filteredOptions = React.useMemo(() => {
     if (!search.trim()) return options;
+    if (searchOptions) return searchOptions(options, search);
     const q = search.toLowerCase().trim();
     return options.filter((opt) => opt.label.toLowerCase().includes(q));
-  }, [options, search]);
+  }, [options, search, searchOptions]);
+
+  React.useLayoutEffect(() => {
+    if (searchOptions && resultsRef.current) resultsRef.current.scrollTop = 0;
+  }, [search, searchOptions]);
 
   const focusBorderColor = colorScheme === 'purple' ? '#7700CC' : '#0685FF';
   const activeBorderColor = isInvalid
@@ -321,7 +330,7 @@ function SingleSelect(props: SelectProps) {
             </Box>
           )}
 
-          <Box overflowY="auto" flex="1" py="1">
+          <Box ref={resultsRef} overflowY="auto" flex="1" py="1">
             {filteredOptions.length === 0 ? (
               <Box px="4" py="3" fontSize="xs" color="text.muted" textAlign="center">
                 No options found
