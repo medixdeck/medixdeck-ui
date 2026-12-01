@@ -86,6 +86,8 @@ share the configurable `cooldownDays` period (14 days by default).
 | Healthcare        | `DoctorCard`, `VitalBadge`, `AppointmentCard`                                                                                                                                                                                                                                                                                                                                                          |
 | Chakra re-exports | `Box`, `Flex`, `Grid`, `Stack`, `Text`, `Heading`, `Link`, `Image`, `Icon`, `Center`, `Wrap`, `WrapItem`, others in `lib/index.ts`                                                                                                                                                                                                                                                                     |
 
+`Stepper` accepts an optional `onStepClick(stepNumber)` callback. Step numbers are 1-indexed. Set `maxSelectableStep` to keep reached steps selectable while revisiting an earlier step.
+
 ## Styling and server rendering
 
 Wrap your application in `MedixProvider` once to enable shared tokens, fonts,
@@ -680,3 +682,7 @@ See [CHANGELOG.md](./CHANGELOG.md) for release notes. Report bugs and request fe
 ## License
 
 MIT © MedixDeck Team. See [LICENSE](./LICENSE).
+
+### Browser notification prompt
+
+Mount `BrowserNotificationBanner` in the `DashboardLayout.contentBanner` slot. Pass the description, action and dismissal callbacks, and optional busy or error state. The consuming app manages permissions and subscriptions.

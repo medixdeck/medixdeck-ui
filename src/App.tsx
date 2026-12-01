@@ -97,6 +97,7 @@ import { NotFoundPage } from '../lib/components/feedback/NotFoundPage';
 import { ServerErrorPage } from '../lib/components/feedback/ServerErrorPage';
 import { Toaster, toast } from '../lib/components/feedback/Toast';
 import { CookieConsentBanner } from '../lib/components/feedback/CookieConsentBanner';
+import { BrowserNotificationBanner } from '../lib/components/feedback/BrowserNotificationBanner';
 import { PWAInstallPrompt } from '../lib/components/feedback/PWAInstallPrompt';
 
 // Data Display
@@ -227,6 +228,7 @@ function Chip({ href, label }: { href: string; label: string }) {
 export default function App() {
   const { mounted, themeMode, themeSetting, setThemeMode, toggleThemeMode } = useThemeMode();
   const [showDashboard, setShowDashboard] = React.useState(false);
+  const [bookingStep, setBookingStep] = React.useState(2);
   const [page, setPage] = React.useState(3);
   const [modalOpen, setModalOpen] = React.useState(false);
   const [drawerOpen, setDrawerOpen] = React.useState(false);
@@ -2161,7 +2163,7 @@ export default function App() {
             storybookPath="?path=/docs/navigation-stepper--docs"
           >
             <Box w="100%" display="flex" flexDirection="column" gap="6">
-              {/* Booking flow — step 2 active (step 1 done) */}
+              {/* Booking flow with two reached steps */}
               <Box>
                 <Text
                   fontSize="xs"
@@ -2171,7 +2173,7 @@ export default function App() {
                   textTransform="uppercase"
                   letterSpacing="0.06em"
                 >
-                  Appointment Booking — Step 2 of 4
+                  Appointment Booking — Step {bookingStep} of 4
                 </Text>
                 <Stepper
                   steps={[
@@ -2180,7 +2182,9 @@ export default function App() {
                     { id: 3, title: 'Health Info' },
                     { id: 4, title: 'Confirm' },
                   ]}
-                  currentStep={2}
+                  currentStep={bookingStep}
+                  maxSelectableStep={2}
+                  onStepClick={setBookingStep}
                 />
               </Box>
 
@@ -3272,6 +3276,11 @@ export default function App() {
       </Drawer>
 
       <CookieConsentBanner />
+      <BrowserNotificationBanner
+        description="Get appointment updates and messages while this tab is in the background."
+        onAction={() => undefined}
+        onDismiss={() => undefined}
+      />
       <PWAInstallPrompt
         position="top"
         delaySeconds={5}

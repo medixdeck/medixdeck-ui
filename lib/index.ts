@@ -329,3 +329,6 @@ export {
   Wrap,
   WrapItem,
 } from '@chakra-ui/react';
+
+export { BrowserNotificationBanner } from './components/feedback/BrowserNotificationBanner';
+export type { BrowserNotificationBannerProps } from './components/feedback/BrowserNotificationBanner';
