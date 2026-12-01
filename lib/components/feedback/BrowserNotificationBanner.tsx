@@ -36,26 +36,61 @@ export function BrowserNotificationBanner({
       borderRadius="xl"
       boxShadow="sm"
     >
-      <Flex aria-hidden="true" align="center" justify="center" boxSize="11" flexShrink="0"
-        borderRadius="lg" bg="green.subtle" color="green.fg">
+      <Flex
+        aria-hidden="true"
+        align="center"
+        justify="center"
+        boxSize="11"
+        flexShrink="0"
+        borderRadius="lg"
+        bg="green.subtle"
+        color="green.fg"
+      >
         <LuBellRing size={22} />
       </Flex>
-      <Flex flex="1" minW="0" gap="3" align={{ base: 'start', md: 'center' }}
-        direction={{ base: 'column', md: 'row' }}>
+      <Flex
+        flex="1"
+        minW="0"
+        gap="3"
+        align={{ base: 'start', md: 'center' }}
+        direction={{ base: 'column', md: 'row' }}
+      >
         <Box flex="1">
           <Text fontWeight="semibold">{title}</Text>
-          <Text fontSize="sm" color="fg.muted">{description}</Text>
-          {error && <Text role="status" fontSize="sm" color="red.fg" mt="1">{error}</Text>}
+          <Text fontSize="sm" color="fg.muted">
+            {description}
+          </Text>
+          {error && (
+            <Text role="status" fontSize="sm" color="red.fg" mt="1">
+              {error}
+            </Text>
+          )}
         </Box>
-        <chakra.button type="button" onClick={onAction} disabled={busy} aria-busy={busy}
-          bg="green.solid" color="green.contrast" borderRadius="lg" px="4" py="3"
-          fontWeight="semibold" cursor="pointer" _disabled={{ opacity: 0.65 }}
-          focusVisibleRing="outside">
+        <chakra.button
+          type="button"
+          onClick={onAction}
+          disabled={busy}
+          aria-busy={busy}
+          bg="green.solid"
+          color="green.contrast"
+          borderRadius="lg"
+          px="4"
+          py="3"
+          fontWeight="semibold"
+          cursor="pointer"
+          _disabled={{ opacity: 0.65 }}
+          focusVisibleRing="outside"
+        >
           {busy ? 'Turning on…' : actionLabel}
         </chakra.button>
       </Flex>
-      <IconButton type="button" variant="ghost" size="sm" aria-label="Dismiss notification prompt"
-        onClick={onDismiss}>
+      <IconButton
+        type="button"
+        variant="ghost"
+        size="sm"
+        aria-label="Dismiss notification prompt"
+        onClick={onDismiss}
+      >
         <LuX />
       </IconButton>
     </Flex>

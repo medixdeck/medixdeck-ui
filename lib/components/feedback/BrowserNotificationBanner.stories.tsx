@@ -15,4 +15,6 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 export const Default: Story = {};
 export const Enabling: Story = { args: { busy: true } };
-export const Retry: Story = { args: { error: 'Could not turn on browser notifications. Try again.' } };
+export const Retry: Story = {
+  args: { error: 'Could not turn on browser notifications. Try again.' },
+};
