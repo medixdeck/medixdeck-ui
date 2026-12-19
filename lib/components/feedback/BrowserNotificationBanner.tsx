@@ -30,7 +30,7 @@ export function BrowserNotificationBanner({
       gap="4"
       p="4"
       mb="4"
-      bg="bg.panel"
+      bg="bg"
       borderWidth="1px"
       borderColor="border"
       borderRadius="xl"
